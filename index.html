@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reksa Keuangan | Kelola Keuangan Usaha, Tanpa Ribet Akuntansi</title>
+<meta name="description" content="Catat kas masuk dan keluar, pantau saldo, dan dapatkan Laporan Laba Rugi serta Neraca otomatis, tanpa perlu paham akuntansi.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] },
+  colors: { ink:'#0a0a0a', soft:'#f5f5f4', line:'#e7e5e4' }
+}}}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:#0a0a0a;-webkit-font-smoothing:antialiased}
+  .lm{overflow:hidden;display:block}
+  .win{background:#fff;border:1px solid #e7e5e4;border-radius:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.04);overflow:hidden}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="font-sans">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-xl border-b border-line/70">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#" class="nav-i flex items-center gap-2.5 font-semibold tracking-tight">
+      <span class="w-6 h-6 rounded-md bg-ink grid place-items-center"><span class="w-2.5 h-2.5 rounded-sm bg-white"></span></span>
+      Reksa Keuangan <!-- GANTI: nama aplikasi -->
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-500">
+      <a class="nav-i hover:text-ink transition-colors" href="#fitur">Fitur</a>
+      <a class="nav-i hover:text-ink transition-colors" href="#masalah">Masalah &amp; Solusi</a>
+      <a class="nav-i hover:text-ink transition-colors" href="#lebih">Piutang &amp; HPP</a>
+      <a class="nav-i hover:text-ink transition-colors" href="#untuk">Untuk Siapa</a>
+    </nav>
+    <div class="flex items-center gap-1">
+      <a href="https://wa.me/6285253782899?text=Halo%2C%20saya%20mau%20coba%20aplikasinya" class="nav-i text-sm px-4 py-2 rounded-full bg-ink text-white font-medium hover:bg-zinc-700 transition-colors">Coba Sekarang</a> <!-- GANTI: link daftar -->
+    </div>
+  </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="pt-36 pb-10 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5 text-center">
+        <span class="h-fade inline-flex items-center gap-2 text-xs text-zinc-600 border border-line rounded-full px-3.5 py-1.5 bg-soft">
+        Aplikasi keuangan untuk <b class="text-ink font-semibold">UMKM</b>
+        </span>
+        <h1 class="mt-7 text-5xl sm:text-7xl lg:text-8xl font-semibold tracking-[-0.04em] leading-[1.02]">
+        <span class="lm"><span class="h-line block">Kelola Keuangan Usaha,</span></span>
+        <span class="lm"><span class="h-line block text-zinc-400">Tanpa Ribet Akuntansi</span></span>
+        </h1>
+        <p class="h-fade mt-7 max-w-2xl mx-auto text-lg text-zinc-500">Catat kas masuk dan keluar, pantau saldo, dan dapatkan Laporan Laba Rugi serta Neraca otomatis, tanpa perlu paham akuntansi.</p>
+        <div class="h-fade mt-9 flex flex-wrap justify-center gap-3">
+        <a href="https://wa.me/6285253782899?text=Halo%2C%20saya%20mau%20coba%20aplikasinya" class="px-6 py-3 rounded-full bg-ink text-white font-medium hover:bg-zinc-700 transition">Coba Sekarang</a>
+        <a href="https://wa.me/6285253782899?text=Halo%2C%20saya%20mau%20minta%20demo" class="px-6 py-3 rounded-full border border-line hover:bg-soft transition">Minta Demo</a>
+        </div>
+        <p class="h-fade mt-4 text-xs text-zinc-400">Web · Android · iOS</p> <!-- GANTI: sesuaikan platform -->
+    </div>
+
+    <div id="heroWrap" class="relative max-w-5xl mx-auto px-5 mt-16">
+        <div id="heroWin" class="win text-left">
+        <div class="flex items-center gap-2 px-4 h-11 border-b border-line bg-soft/60">
+            <i class="w-3 h-3 rounded-full bg-red-400"></i><i class="w-3 h-3 rounded-full bg-yellow-400"></i><i class="w-3 h-3 rounded-full bg-green-400"></i>
+            <span class="mx-auto text-xs text-zinc-400">Reksa Keuangan › Ringkasan Usaha</span>
+        </div>
+        <!-- GANTI: ganti isi window ini dengan <img> screenshot aplikasi jika ada -->
+        <div class="grid md:grid-cols-[180px_1fr] min-h-[340px]">
+            <aside class="hidden md:block bg-soft/60 border-r border-line p-4 text-sm text-zinc-500 space-y-1">
+            <p class="text-[11px] uppercase tracking-widest text-zinc-400 mb-2">Menu</p>
+            <p class="px-3 py-2 rounded-lg bg-white border border-line text-ink font-medium">Ringkasan</p>
+            <p class="px-3 py-2">Dompet Kas</p><p class="px-3 py-2">Mutasi Kas</p><p class="px-3 py-2">Piutang &amp; Hutang</p><p class="px-3 py-2">Stok &amp; HPP</p><p class="px-3 py-2">Laporan</p>
+            </aside>
+            <div class="p-5 sm:p-7">
+            <div class="grid sm:grid-cols-2 gap-4">
+                <div class="rounded-xl border border-line p-5"><p class="text-xs text-zinc-500">Saldo Kas Usaha</p><p class="mt-2 text-3xl font-semibold tracking-tight">Rp 45 jt</p><div class="mt-4 h-1.5 rounded-full bg-soft"><div class="bar h-full w-4/5 rounded-full bg-ink"></div></div></div>
+                <div class="rounded-xl border border-line p-5"><p class="text-xs text-zinc-500">Laba Bulan Ini</p><p class="mt-2 text-3xl font-semibold tracking-tight text-emerald-600">Rp 12 jt</p><div class="mt-4 h-1.5 rounded-full bg-soft"><div class="bar h-full w-3/5 rounded-full bg-emerald-500"></div></div></div>
+            </div>
+            <div class="mt-4 rounded-xl border border-line divide-y divide-line text-sm">
+                <div class="flex justify-between px-5 py-3"><span>Penjualan</span><span class="text-emerald-600">+ Rp 2.400.000</span></div>
+                <div class="flex justify-between px-5 py-3"><span>Beli bahan baku</span><span class="text-rose-500">- Rp 950.000</span></div>
+                <div class="flex justify-between px-5 py-3"><span>Gaji karyawan</span><span class="text-rose-500">- Rp 1.800.000</span></div>
+            </div>
+            </div>
+        </div>
+        </div>
+        <div class="mini hidden lg:block absolute -left-2 top-24 z-10"><div class="mini-in win px-5 py-4"><p class="text-xs text-zinc-500">Laporan Laba Rugi</p><p class="mt-1 font-semibold">Otomatis ✓</p></div></div>
+        <div class="mini hidden lg:block absolute -right-2 bottom-20 z-10"><div class="mini-in win px-5 py-4"><p class="text-xs text-zinc-500">Neraca</p><p class="mt-1 font-semibold">Seimbang ✓</p></div></div>
+    </div>
+    <p class="rv text-center mt-14 text-zinc-500">Berhenti mencatat di buku dan chat. <span class="text-ink font-medium">Semua uang usahamu tercatat rapi di satu tempat.</span></p>
+    </section>
+
+    <!-- TENTANG + ANGKA -->
+    <section class="py-28">
+    <div class="max-w-6xl mx-auto px-5">
+        <span class="text-sm text-zinc-400">Tentang Aplikasi</span>
+        <p class="rv mt-5 max-w-4xl text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.12] text-zinc-400">
+        Dibuat untuk pelaku usaha kecil dan menengah yang kesulitan mengelola keuangan. Catat transaksi seperti biasa, dan sistem yang <span class="text-ink">mengolahnya menjadi laporan keuangan sesuai standar akuntansi.</span>
+        </p>
+        <div class="mt-16 grid sm:grid-cols-3 gap-4">
+        <div class="rv rounded-3xl bg-soft p-8"><b class="count text-7xl font-semibold tracking-tight" data-n="0">0</b><p class="mt-4 text-zinc-500">Ilmu akuntansi yang dibutuhkan</p></div>
+        <div class="rv rounded-3xl bg-soft p-8"><b class="count text-7xl font-semibold tracking-tight" data-n="2">0</b><p class="mt-4 text-zinc-500">Laporan otomatis: Neraca &amp; Laba Rugi</p></div>
+        <div class="rv rounded-3xl bg-soft p-8"><b class="count text-7xl font-semibold tracking-tight" data-n="1">0</b><p class="mt-4 text-zinc-500">Tempat untuk seluruh kas usaha</p></div>
+        </div>
+    </div>
+    </section>
+
+    <!-- FITUR (sticky scroll) -->
+    <section id="fitur" class="py-24 border-t border-line">
+    <div class="max-w-6xl mx-auto px-5">
+        <div class="max-w-3xl">
+        <span class="text-sm text-zinc-400">Fitur Utama</span>
+        <h2 class="rv mt-4 text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.05]">Semua kas usaha, tercatat rapi.</h2>
+        <p class="rv mt-5 text-lg text-zinc-500">Dari dompet kas sampai laporan keuangan, semuanya otomatis.</p>
+        </div>
+
+        <div class="mt-16 grid lg:grid-cols-2 gap-16">
+        <div id="steps">
+            <div class="step lg:min-h-[75vh] lg:pt-[18vh] pb-16 lg:pb-0">
+            <span class="text-sm text-zinc-400">01</span><h3 class="mt-3 text-3xl font-semibold tracking-tight">Dompet Kas &amp; Rekening</h3>
+            <p class="mt-3 text-zinc-500 text-lg max-w-md">Simpan kas fisik dan rekening bank dalam satu sistem, lengkap dengan rekap saldo tiap rekening.</p>
+            <div class="pm lg:hidden mt-8" data-i="0"></div>
+            </div>
+            <div class="step lg:min-h-[75vh] lg:pt-[18vh] pb-16 lg:pb-0">
+            <span class="text-sm text-zinc-400">02</span><h3 class="mt-3 text-3xl font-semibold tracking-tight">Pencatatan Mutasi Kas</h3>
+            <p class="mt-3 text-zinc-500 text-lg max-w-md">Catat setiap kas masuk dan keluar beserta sumber dan peruntukannya, agar keuangan pribadi dan usaha tidak lagi tercampur.</p>
+            <div class="pm lg:hidden mt-8" data-i="1"></div>
+            </div>
+            <div class="step lg:min-h-[75vh] lg:pt-[18vh] pb-16 lg:pb-0">
+            <span class="text-sm text-zinc-400">03</span><h3 class="mt-3 text-3xl font-semibold tracking-tight">Piutang, Hutang &amp; Stok</h3>
+            <p class="mt-3 text-zinc-500 text-lg max-w-md">Pantau siapa yang berutang kepadamu, kewajiban yang harus dibayar, dan nilai persediaan barangmu.</p>
+            <div class="pm lg:hidden mt-8" data-i="2"></div>
+            </div>
+            <div class="step lg:min-h-[75vh] lg:pt-[18vh] pb-16 lg:pb-0">
+            <span class="text-sm text-zinc-400">04</span><h3 class="mt-3 text-3xl font-semibold tracking-tight">Laporan Otomatis</h3>
+            <p class="mt-3 text-zinc-500 text-lg max-w-md">Sistem memproses jurnal sesuai kas, lalu menyusun Neraca dan Laba Rugi untukmu, per outlet/produk maupun keseluruhan.</p>
+            <div class="pm lg:hidden mt-8" data-i="3"></div>
+            </div>
+        </div>
+        <div class="hidden lg:block">
+            <div class="sticky top-28 h-[520px]"><div id="stage" class="relative h-full"></div></div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- MASALAH -> SOLUSI -->
+    <section id="masalah" class="py-24 border-t border-line">
+    <div class="max-w-6xl mx-auto px-5">
+        <span class="text-sm text-zinc-400">Masalah &amp; Solusi</span>
+        <h2 class="rv mt-4 text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.05] max-w-3xl">Masalah umum pelaku UMKM, kami selesaikan.</h2>
+        <p class="rv mt-5 text-lg text-zinc-500">Kalau kamu mengalami salah satunya, aplikasi ini dibuat untukmu.</p>
+
+        <div class="mt-14 space-y-4">
+        <div class="ps grid md:grid-cols-2 gap-4"><div class="rounded-3xl bg-soft p-8"><small class="text-xs uppercase tracking-widest text-rose-500">Masalah</small><p class="mt-3 text-lg text-zinc-600">Tidak punya wadah pencatatan kas masuk dan kas keluar selain mobile banking.</p></div><div class="rounded-3xl border border-line p-8"><small class="text-xs uppercase tracking-widest text-emerald-600">Solusi</small><p class="mt-3 text-lg font-semibold">Dompet kas &amp; pencatatan mutasi</p><p class="mt-1 text-zinc-500">Simpan kas fisik maupun rekening bank, lalu catat setiap kas masuk dan keluar.</p></div></div>
+        <div class="ps grid md:grid-cols-2 gap-4"><div class="rounded-3xl bg-soft p-8"><small class="text-xs uppercase tracking-widest text-rose-500">Masalah</small><p class="mt-3 text-lg text-zinc-600">Keuangan pribadi dan keuangan usaha tercampur.</p></div><div class="rounded-3xl border border-line p-8"><small class="text-xs uppercase tracking-widest text-emerald-600">Solusi</small><p class="mt-3 text-lg font-semibold">Alokasi &amp; sumber transaksi jelas</p><p class="mt-1 text-zinc-500">Setiap kas keluar punya peruntukan dan setiap kas masuk punya sumber, jadi mudah dipisahkan.</p></div></div>
+        <div class="ps grid md:grid-cols-2 gap-4"><div class="rounded-3xl bg-soft p-8"><small class="text-xs uppercase tracking-widest text-rose-500">Masalah</small><p class="mt-3 text-lg text-zinc-600">Tidak bisa memantau saldo kas usaha, baik per outlet/produk maupun keseluruhan.</p></div><div class="rounded-3xl border border-line p-8"><small class="text-xs uppercase tracking-widest text-emerald-600">Solusi</small><p class="mt-3 text-lg font-semibold">Rekap saldo tiap rekening</p><p class="mt-1 text-zinc-500">Lihat saldo masing-masing rekening dan total kas usaha dalam satu layar.</p></div></div>
+        <div class="ps grid md:grid-cols-2 gap-4"><div class="rounded-3xl bg-soft p-8"><small class="text-xs uppercase tracking-widest text-rose-500">Masalah</small><p class="mt-3 text-lg text-zinc-600">Tidak bisa membuat laporan laba rugi, baik per outlet/produk maupun keseluruhan.</p></div><div class="rounded-3xl border border-line p-8"><small class="text-xs uppercase tracking-widest text-emerald-600">Solusi</small><p class="mt-3 text-lg font-semibold">Jurnal &amp; laporan otomatis</p><p class="mt-1 text-zinc-500">Sistem memproses jurnal sesuai kas, lalu menyusun Neraca dan Laba Rugi untukmu.</p></div></div>
+        </div>
+    </div>
+    </section>
+
+    <!-- LEBIH DARI CATATAN KAS -->
+    <section id="lebih" class="py-24 border-t border-line">
+    <div class="max-w-6xl mx-auto px-5">
+        <span class="text-sm text-zinc-400">Lebih dari Sekadar Catatan Kas</span>
+        <h2 class="rv mt-4 text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.05] max-w-3xl">Piutang, hutang, stok, dan HPP ikut terpantau.</h2>
+        <p class="rv mt-5 text-lg text-zinc-500 max-w-2xl">Nilai aset dan kewajiban usahamu tercatat, sehingga laporan benar-benar mencerminkan kondisi bisnis.</p>
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card rounded-3xl bg-soft p-7 min-h-[240px] flex flex-col justify-between hover:bg-zinc-200/70 transition"><span class="text-sm text-zinc-400">01</span><div><h3 class="text-xl font-semibold tracking-tight">Piutang Usaha</h3><p class="mt-2 text-sm text-zinc-500">Catat dan pantau siapa saja yang masih berutang kepadamu.</p></div></div>
+        <div class="card rounded-3xl bg-soft p-7 min-h-[240px] flex flex-col justify-between hover:bg-zinc-200/70 transition"><span class="text-sm text-zinc-400">02</span><div><h3 class="text-xl font-semibold tracking-tight">Hutang Usaha</h3><p class="mt-2 text-sm text-zinc-500">Catat dan pantau kewajiban yang harus kamu bayar agar tidak terlewat.</p></div></div>
+        <div class="card rounded-3xl bg-soft p-7 min-h-[240px] flex flex-col justify-between hover:bg-zinc-200/70 transition"><span class="text-sm text-zinc-400">03</span><div><h3 class="text-xl font-semibold tracking-tight">Nilai Stok</h3><p class="mt-2 text-sm text-zinc-500">Ketahui nilai persediaan barang yang kamu miliki.</p></div></div>
+        <div class="card rounded-3xl bg-ink text-white p-7 min-h-[240px] flex flex-col justify-between"><span class="text-sm text-zinc-500">04</span><div><h3 class="text-xl font-semibold tracking-tight">HPP per Periode &amp; Produk</h3><p class="mt-2 text-sm text-zinc-400">Hitung Harga Pokok Penjualan tiap periode dan tiap produk untuk menentukan harga jual yang sehat.</p></div></div>
+        </div>
+    </div>
+    </section>
+
+    <!-- UNTUK SIAPA -->
+    <section id="untuk" class="py-24 border-t border-line">
+    <div class="max-w-6xl mx-auto px-5">
+        <span class="text-sm text-zinc-400">Cocok untuk</span>
+        <h2 class="rv mt-4 text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.05]">Dibuat untuk setiap jenis usaha.</h2>
+        <!-- GANTI: sesuaikan tiga kartu ini dengan target pasarmu -->
+        <div class="mt-14 grid md:grid-cols-3 gap-4">
+        <div class="who rounded-3xl border border-line p-8"><span class="w-10 h-10 grid place-items-center rounded-xl bg-ink text-white text-sm font-semibold">A</span><h3 class="mt-16 text-xl font-semibold tracking-tight">Pemilik Toko &amp; Warung</h3><p class="mt-2 text-zinc-500">Pantau kas harian dan stok tanpa buku catatan.</p></div>
+        <div class="who rounded-3xl border border-line p-8"><span class="w-10 h-10 grid place-items-center rounded-xl bg-ink text-white text-sm font-semibold">B</span><h3 class="mt-16 text-xl font-semibold tracking-tight">Pelaku Kuliner &amp; Produksi</h3><p class="mt-2 text-zinc-500">Hitung HPP per produk agar harga jual tidak rugi.</p></div>
+        <div class="who rounded-3xl border border-line p-8"><span class="w-10 h-10 grid place-items-center rounded-xl bg-ink text-white text-sm font-semibold">C</span><h3 class="mt-16 text-xl font-semibold tracking-tight">Usaha Multi-Outlet</h3><p class="mt-2 text-zinc-500">Lihat saldo dan laba per outlet maupun keseluruhan.</p></div>
+        </div>
+    </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="px-5 pb-24">
+    <div id="cta" class="max-w-6xl mx-auto rounded-[2rem] bg-ink text-white text-center px-6 py-24 sm:py-32">
+        <h2 class="text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.05] max-w-3xl mx-auto">Mulai rapikan keuangan usahamu hari ini.</h2>
+        <p class="mt-6 text-lg text-zinc-400 max-w-xl mx-auto">Tidak perlu paham akuntansi. Cukup catat transaksi, laporan keuangan kami yang siapkan.</p>
+        <a href="https://wa.me/6285253782899?text=Halo%2C%20saya%20siap%20mulai" class="inline-block mt-10 px-8 py-4 rounded-full bg-white text-ink font-medium hover:bg-zinc-200 transition">Hubungi Kami</a>
+    </div>
+    </section>
+</main>
+
+<footer class="border-t border-line py-10 text-sm text-zinc-500">
+  <div class="max-w-6xl mx-auto px-5 flex flex-wrap items-center justify-between gap-4">
+    <span class="flex items-center gap-2 font-semibold text-ink"><span class="w-5 h-5 rounded-md bg-ink grid place-items-center"><span class="w-2 h-2 rounded-sm bg-white"></span></span>Reksa Keuangan</span> <!-- GANTI: nama aplikasi -->
+    <span>Aplikasi keuangan untuk UMKM</span>
+    <span>© 2026 Reksa Keuangan</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Panel mockup (data ilustrasi) ---------- */
+const win = (t, b) => `<div class="win h-full"><div class="flex items-center gap-2 px-4 h-10 border-b border-line bg-soft/60"><i class="w-2.5 h-2.5 rounded-full bg-red-400"></i><i class="w-2.5 h-2.5 rounded-full bg-yellow-400"></i><i class="w-2.5 h-2.5 rounded-full bg-green-400"></i><span class="mx-auto text-xs text-zinc-400">${t}</span></div><div class="p-6 text-sm">${b}</div></div>`;
+const row = (a, b, c = '') => `<div class="flex justify-between py-3 border-t border-line first:border-0"><span class="text-zinc-500">${a}</span><span class="font-medium ${c}">${b}</span></div>`;
+const panels = [
+  win('Dompet Kas', `<p class="text-xs text-zinc-500">Total Saldo Usaha</p><p class="mt-1 text-4xl font-semibold tracking-tight">Rp 45.250.000</p><div class="mt-6">${row('Kas Tunai','Rp 8.500.000')}${row('Rekening Bank','Rp 36.750.000')}</div>`),
+  win('Mutasi Kas', `<p class="text-xs text-zinc-500">Mutasi Terbaru</p><p class="mt-1 text-3xl font-semibold tracking-tight">Kas Masuk &amp; Keluar</p><div class="mt-6">${row('Penjualan','+ Rp 2.400.000','text-emerald-600')}${row('Beli bahan baku','- Rp 950.000','text-rose-500')}${row('Gaji karyawan','- Rp 1.800.000','text-rose-500')}</div>`),
+  win('Piutang, Hutang & Stok', `<div class="grid grid-cols-2 gap-3"><div class="rounded-xl bg-soft p-4"><p class="text-xs text-zinc-500">Piutang</p><p class="mt-1 text-xl font-semibold">Rp 8,2 jt</p></div><div class="rounded-xl bg-soft p-4"><p class="text-xs text-zinc-500">Hutang</p><p class="mt-1 text-xl font-semibold">Rp 3,5 jt</p></div></div><div class="mt-3 rounded-xl border border-line p-4"><p class="text-xs text-zinc-500">Nilai Stok</p><p class="mt-1 text-2xl font-semibold">Rp 18.750.000</p></div>`),
+  win('Laporan', `<p class="text-xs text-zinc-500">Laba Rugi · Bulan Ini</p><div class="mt-3">${row('Pendapatan','Rp 38.000.000')}${row('HPP','- Rp 21.500.000','text-rose-500')}${row('Beban Operasional','- Rp 4.500.000','text-rose-500')}${row('Laba Bersih','Rp 12.000.000','text-emerald-600')}</div><div class="mt-4 inline-flex items-center gap-2 rounded-full bg-soft px-3 py-1.5 text-xs text-zinc-600">Neraca otomatis seimbang ✓</div>`)
+];
+const stage = document.getElementById('stage');
+panels.forEach((p, i) => { const d = document.createElement('div'); d.className = 'pn absolute inset-0'; d.innerHTML = p; stage.appendChild(d); });
+document.querySelectorAll('.pm').forEach(el => el.innerHTML = panels[+el.dataset.i]);
+
+/* ---------- GSAP ---------- */
+gsap.registerPlugin(ScrollTrigger);
+const pn = gsap.utils.toArray('.pn'), steps = gsap.utils.toArray('.step');
+gsap.set(pn, { opacity: 0, y: 24, scale: .97 });
+let cur = -1;
+function activate(i) {
+  if (i === cur) return; cur = i;
+  pn.forEach((p, k) => gsap.to(p, { opacity: k === i ? 1 : 0, y: k === i ? 0 : (k < i ? -24 : 24), scale: k === i ? 1 : .97, duration: .55, ease: 'power3.out', overwrite: true }));
+  steps.forEach((s, k) => gsap.to(s, { opacity: k === i ? 1 : .3, duration: .4, overwrite: true }));
+}
+
+const mm = gsap.matchMedia();
+
+mm.add('(min-width:1024px)', () => {
+  activate(0);
+  steps.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: self => self.isActive && activate(i) }));
+  return () => { cur = -1; gsap.set(steps, { opacity: 1 }); };
+});
+
+mm.add('(prefers-reduced-motion: no-preference)', () => {
+  // intro
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .from('.nav-i', { y: -16, autoAlpha: 0, duration: .6, stagger: .07, clearProps: 'transform,opacity,visibility' })
+    .from('.h-line', { yPercent: 110, duration: 1, stagger: .12 }, '-=.3')
+    .from('.h-fade', { y: 20, opacity: 0, duration: .7, stagger: .1, clearProps: 'transform,opacity' }, '-=.6')
+    .from('#heroWin', { y: 90, opacity: 0, scale: .95, duration: 1.1 }, '-=.5')
+    .from('.bar', { scaleX: 0, transformOrigin: 'left', duration: 1, stagger: .15 }, '-=.5')
+    .from('.mini', { y: 30, opacity: 0, scale: .9, duration: .7, stagger: .15 }, '-=.8');
+  gsap.to('.mini-in', { y: 10, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: .6 });
+  gsap.to('#heroWrap', { yPercent: -5, ease: 'none', scrollTrigger: { trigger: '#heroWrap', start: 'top 80%', end: 'bottom top', scrub: true } });
+
+  // reveal umum
+  gsap.set('.rv', { opacity: 0, y: 40 });
+  ScrollTrigger.batch('.rv', { start: 'top 88%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .9, stagger: .12, ease: 'power3.out' }) });
+
+  // hitung angka
+  document.querySelectorAll('.count').forEach(el => {
+    const o = { v: 0 }, n = +el.dataset.n;
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(o, { v: n, duration: 1.4, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v) }) });
+  });
+
+  // masalah -> solusi
+  gsap.utils.toArray('.ps').forEach(r => {
+    const [a, b] = r.children;
+    gsap.set(a, { opacity: 0, x: -40 }); gsap.set(b, { opacity: 0, x: 40 });
+    ScrollTrigger.create({ trigger: r, start: 'top 85%', once: true, onEnter: () => gsap.to([a, b], { opacity: 1, x: 0, duration: .9, stagger: .15, ease: 'power3.out' }) });
+  });
+
+  // kartu
+  ['.card', '.who'].forEach(sel => {
+    gsap.set(sel, { opacity: 0, y: 50 });
+    ScrollTrigger.batch(sel, { start: 'top 88%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .8, stagger: .12, ease: 'power3.out' }) });
+  });
+
+  // CTA
+  gsap.from('#cta', { scale: .94, borderRadius: '4rem', ease: 'none', scrollTrigger: { trigger: '#cta', start: 'top 95%', end: 'top 40%', scrub: true } });
+});
+</script>
+</body>
+</html>
